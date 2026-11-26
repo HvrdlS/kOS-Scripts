@@ -5,7 +5,7 @@ coast().
 run ift4reentry.
 
 function coast {
-    set fte to ship:partstagged("fte").
+    set fte to ship:partstagged("fte")[0].
     fte:getmodule("ModuleResourceDrain"):doaction("drain",true).
     ag6 off.
     set hts to ship:partsnamed("externalTankRound").
@@ -24,7 +24,7 @@ function coast {
     unlock throttle.
     lock steering to ship:velocity:surface.
     when mts1:amount <= 30 and mts2:amount <= 30 then {
-        fte[0]:getmodule("ModuleResourceDrain"):doaction("stop draining",true).
+        fte:getmodule("ModuleResourceDrain"):doaction("drain",true).
         ag6 on.
     }
 

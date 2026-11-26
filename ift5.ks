@@ -568,7 +568,7 @@ function countdown {
 
     ag1 on.
     ag2 on.
-    waterdeluge:getmodule("ModuleEnginesFX"):doaction("Activate Engine", true).   ///change waterdeluge activation to t- 6
+    waterdeluge:getmodule("ModuleEnginesFX"):doaction("Activate Engine", true).
     OLM:getmodule("ModuleEnginesFX"):doevent("Activate Engine").
     Tower:getmodule("ModuleEnginesFX"):doevent("shutdown engine").
     set topv to ship:facing:topvector.

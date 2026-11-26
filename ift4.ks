@@ -143,6 +143,7 @@ function fuel {
     set rs8:enabled to false.
     set teststatus to "Fueling finished, preparing for flight, time from beginning: " + round(testtime,1) + " Seconds".
     Tower:getmodule("ModuleEnginesFX"):doevent("shutdown engine").
+    SQD:getmodule("ModuleSLESEquentialAnimate"):doevent("full retraction").
     ag3 off. // Engine chill vents on Booster on.
     until ag9 {
         printing().
@@ -235,7 +236,6 @@ function flight {
     }
 
     olm:getmodule("ModuleAnimateGeneric"):doaction("toggle clamps + qd", true).
-    SQD:getmodule("ModuleSLESEquentialAnimate"):doevent("full retraction").
     wait 0.01.
     olm:getmodule("LaunchClamp"):doevent("release clamp").
     lock throttle to 0.7.
@@ -486,6 +486,7 @@ function impactpos {
 
 function detanking {
     print "Test status: " + teststatus.
+    SQD:getmodule("ModuleSLESEquentialAnimate"):doevent("full extension").
     fte:getmodule("ModuleResourceDrain"):doaction("stop draining",true).
     ag3 on.
     ag1 off.

@@ -528,7 +528,7 @@ function landingburncalc {
     set dragAccel to (max(0, vdot(up:vector, FAR:aeroforce)) / ship:mass).
   }
 
-  set maxAccelcurrent to max(grav+0.1,(currentengnum*activeengine()) / ship:mass)*max(0.1,abs(cos(vang(facing:vector,up:vector)))) + (dragAccel*dragCoef) - grav.
+  set maxAccelcurrent to max(grav+0.1,(currentengnum*activeengine()) / ship:mass)*max(0.1,cos(vang(facing:vector,up:vector))) + (dragAccel*dragCoef) - grav.
   set maxAccelplanned to max(grav+0.1,(plannedengnum*activeengine()) / ship:mass) + (dragAccel*dragCoef) - grav.	
   set LBAlt to ship:verticalspeed^2 / (2 * maxAccelplanned).		
   set hoverThr to grav * ship:mass / (currentengnum*activeengine()).	

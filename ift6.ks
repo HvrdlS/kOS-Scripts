@@ -809,3 +809,4 @@ function abortflight {
         set teststatus to "Abort, T+" + testtime + " Seconds".
         detanking().
     }
+}
